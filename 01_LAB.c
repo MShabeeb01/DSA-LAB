@@ -1,46 +1,57 @@
-```c
 #include <stdio.h>
 #include <stdlib.h>
 
-void insert(int *a, int *n)
+int *a = NULL, n = 0, i, pos, x, choice;
+
+void insert()
 {
-    int pos, x, i;
+    int count, j;
 
-    printf("Enter position and element to insert: ");
-    scanf("%d%d", &pos, &x);
+    printf("How many elements to insert: ");
+    scanf("%d", &count);
 
-    *a = (int *)realloc(*a, (*n + 1) * sizeof(int));
-
-    for (i = *n; i >= pos; i--)
+    for (j = 0; j < count; j++)
     {
-        (*a)[i] = (*a)[i - 1];
-    }
+        printf("Enter position and Element to insert: ");
+        scanf("%d%d", &pos, &x);
 
-    (*a)[pos - 1] = x;
-    (*n)++;
+        a = (int *)realloc(a, (n + 1) * sizeof(int));
+
+        for (i = n; i >= pos; i--)
+        {
+            a[i] = a[i - 1];
+        }
+
+        a[pos - 1] = x;
+        n++;
+    }
 }
 
-void delete(int *a, int *n)
+void delete()
 {
-    int pos, i;
-
     printf("Enter position to delete: ");
     scanf("%d", &pos);
 
-    for (i = pos - 1; i < *n - 1; i++)
+    for (i = pos - 1; i < n - 1; i++)
     {
-        (*a)[i] = (*a)[i + 1];
+        a[i] = a[i + 1];
     }
 
-    (*n)--;
+    n--;
 
-    *a = (int *)realloc(*a, *n * sizeof(int));
+    if (n == 0)
+    {
+        free(a);
+        a = NULL;
+    }
+    else
+    {
+        a = (int *)realloc(a, n * sizeof(int));
+    }
 }
 
-void traverse(int a[], int n)
+void traverse()
 {
-    int i;
-
     printf("Array: ");
 
     for (i = 0; i < n; i++)
@@ -51,11 +62,9 @@ void traverse(int a[], int n)
     printf("\n");
 }
 
-void search(int a[], int n)
+void search()
 {
-    int x, i;
-
-    printf("Enter element to search: ");
+    printf("\nEnter element to Search: ");
     scanf("%d", &x);
 
     for (i = 0; i < n; i++)
@@ -75,20 +84,6 @@ void search(int a[], int n)
 
 int main()
 {
-    int *a, n, i, choice;
-
-    printf("Enter Size: ");
-    scanf("%d", &n);
-
-    a = (int *)malloc(n * sizeof(int));
-
-    printf("Enter %d elements: ", n);
-
-    for (i = 0; i < n; i++)
-    {
-        scanf("%d", &a[i]);
-    }
-
     while (1)
     {
         printf("\n--- Menu ---\n");
@@ -104,19 +99,19 @@ int main()
         switch (choice)
         {
             case 1:
-                insert(&a, &n);
+                insert();
                 break;
 
             case 2:
-                delete(&a, &n);
+                delete();
                 break;
 
             case 3:
-                traverse(a, n);
+                traverse();
                 break;
 
             case 4:
-                search(a, n);
+                search();
                 break;
 
             case 5:
@@ -124,8 +119,7 @@ int main()
                 return 0;
 
             default:
-                printf("Invalid choice!\n");
+                printf("Invalid choice! Try again.\n");
         }
     }
 }
-```
